@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Morir a la carne · Vivir en el Espíritu | Devocional Interactivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg: #03030c;
+            --card-bg: rgba(8, 6, 20, 0.8);
+            --text: #f0edff;
+            --neon-cyan: #00ffcc;
+            --neon-magenta: #ff00ff;
+            --neon-purple: #bf00ff;
+            --neon-gold: #ffb300;
+            --glow-cyan: 0 0 20px #00ffcc;
+            --glow-magenta: 0 0 20px #ff00ff;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .light-mode {
+            --bg: #f5f0ff;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text: #1a1030;
+            --neon-cyan: #00887a;
+            --neon-magenta: #c4007a;
+            --neon-purple: #6a00b3;
+            --neon-gold: #c48200;
+            --glow-cyan: 0 0 15px rgba(0, 136, 122, 0.6);
+            --glow-magenta: 0 0 15px rgba(196, 0, 122, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Inter', 'Rajdhani', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            background-image: radial-gradient(circle at 25% 20%, rgba(0, 255, 200, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 75% 75%, rgba(200, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 180, 0, 0.06) 0%, transparent 55%),
+                linear-gradient(145deg, #020012 0%, #0a001a 50%, #030014 100%);
+            position: relative;
+            overflow-x: hidden;
+            transition: background 0.5s;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(35deg, rgba(0, 255, 255, 0.02) 0px, rgba(0, 255, 255, 0.02) 1px,
+                    transparent 1px, transparent 45px),
+                repeating-linear-gradient(-55deg, rgba(255, 0, 150, 0.02) 0px, rgba(255, 0, 150, 0.02) 1px,
+                    transparent 1px, transparent 55px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .devotional-container {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 3.5rem;
+            padding: 2.5rem 2.5rem;
+            color: var(--text);
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 0 50px rgba(0, 255, 200, 0.4),
+                0 0 90px rgba(180, 0, 255, 0.45),
+                0 40px 90px rgba(0, 0, 0, 0.7);
+            transition: all var(--transition);
+        }
+
+        /* Barra de herramientas interactiva */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .tool-btn {
+            background: rgba(20, 15, 40, 0.7);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 0.6rem 1.4rem;
+            border-radius: 3rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: var(--glow-cyan);
+        }
+
+        .tool-btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        .tool-btn.active {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 35px var(--neon-cyan);
+        }
+
+        .tool-btn.magenta {
+            border-color: var(--neon-magenta);
+            color: var(--neon-magenta);
+            box-shadow: var(--glow-magenta);
+        }
+        .tool-btn.magenta:hover,
+        .tool-btn.magenta.active {
+            background: var(--neon-magenta);
+            color: #fff;
+            box-shadow: 0 0 30px var(--neon-magenta);
+        }
+
+        h1 {
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            font-weight: 800;
+            font-size: 3rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-shadow: 0 0 12px var(--neon-cyan),
+                0 0 30px var(--neon-cyan),
+                0 0 55px var(--neon-purple),
+                0 0 85px #8a2be2;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+            transition: text-shadow 0.5s;
+        }
+
+        .subtitle-glow {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+            font-style: italic;
+            color: #e6ccff;
+            text-shadow: 0 0 18px #ff66ff, 0 0 35px #aa44ff;
+            margin-bottom: 2rem;
+            font-family: 'Playfair Display', serif;
+            border-bottom: 2px dashed rgba(0, 255, 200, 0.6);
+            padding-bottom: 1.5rem;
+        }
+
+        .verse-card {
+            background: rgba(15, 10, 30, 0.7);
+            backdrop-filter: blur(18px);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 0, 200, 0.5), 0 0 20px var(--neon-cyan);
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verse-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 80px rgba(255, 0, 200, 0.8), 0 0 40px var(--neon-cyan);
+        }
+
+        .verse-card.pulse {
+            animation: pulseCard 1.5s ease-in-out;
+        }
+
+        @keyframes pulseCard {
+            0%,
+            100% {
+                box-shadow: 0 0 60px rgba(255, 0, 200, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 100px rgba(0, 255, 200, 0.9), 0 0 60px var(--neon-magenta);
+            }
+        }
+
+        .verse-card p {
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            color: #ffe6ff;
+            text-shadow: 0 0 15px #ff44ff;
+            pointer-events: none;
+        }
+
+        .verse-ref {
+            display: block;
+            margin-top: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            letter-spacing: 3px;
+        }
+
+        /* Tarjetas interactivas expandibles */
+        .section-card {
+            background: rgba(20, 12, 35, 0.5);
+            border-radius: 2rem;
+            margin: 1.5rem 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all var(--transition);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2rem;
+            cursor: pointer;
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 12px var(--neon-cyan);
+            transition: all var(--transition);
+            user-select: none;
+        }
+
+        .section-header:hover {
+            background: rgba(0, 255, 200, 0.08);
+        }
+        .section-header i.fa-chevron-down {
+            margin-left: auto;
+            transition: transform 0.4s;
+        }
+        .section-card.open .section-header i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .section-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s;
+            padding: 0 2rem;
+            color: #d9d0ff;
+        }
+        .section-card.open .section-body {
+            max-height: 600px;
+            padding: 0 2rem 1.8rem;
+        }
+
+        .scripture-line {
+            font-weight: 700;
+            color: #ff99ff;
+            margin: 0.8rem 0 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 0 8px #ff00bf;
+        }
+
+        .reflection-neon {
+            background: rgba(255, 0, 200, 0.07);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.3);
+            font-size: 1rem;
+        }
+
+        /* Checklist interactiva */
+        .checklist-interactive {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        .checklist-interactive li {
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            transition: all var(--transition);
+        }
+        .checklist-interactive li:hover {
+            background: rgba(0, 255, 200, 0.08);
+        }
+        .checklist-interactive li.completed {
+            text-decoration: line-through;
+            opacity: 0.7;
+            color: var(--neon-cyan);
+        }
+        .checklist-interactive li i {
+            color: #555;
+            transition: all 0.3s;
+            font-size: 1.4rem;
+        }
+        .checklist-interactive li.completed i {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .prayer-area {
+            background: rgba(25, 5, 45, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 0 50px #bf00ff, 0 0 25px var(--neon-cyan);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #eedaff;
+            text-align: center;
+        }
+
+        .signature-public {
+            margin-top: 2.5rem;
+            text-align: right;
+            font-family: 'Orbitron', sans-serif;
+            color: #ffccff;
+            border-top: 2px solid var(--neon-cyan);
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-shadow: 0 0 12px #ff44ff;
+        }
+
+        .badge-public {
+            background: #0c0c1a;
+            padding: 0.4rem 1.5rem;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.4rem;
+            box-shadow: 0 0 25px var(--neon-cyan);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            border-radius: 10px;
+            transition: width 0.5s;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .counter-badge {
+            text-align: center;
+            font-family: 'Orbitron';
+            color: var(--neon-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 650px) {
+            .devotional-container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="devotional-container" id="devotionalApp">
+        <!-- Barra de herramientas -->
+        <div class="toolbar">
+            <button class="tool-btn" id="toggleModeBtn" title="Cambiar modo claro/oscuro">
+                <i class="fas fa-sun"></i> <span>Modo</span>
+            </button>
+            <button class="tool-btn magenta" id="expandAllBtn" title="Abrir todas las secciones">
+                <i class="fas fa-expand-alt"></i> <span>Expandir</span>
+            </button>
+            <button class="tool-btn magenta" id="collapseAllBtn" title="Cerrar todas las secciones">
+                <i class="fas fa-compress-alt"></i> <span>Colapsar</span>
+            </button>
+            <button class="tool-btn" id="resetChecksBtn" title="Reiniciar checklist">
+                <i class="fas fa-redo-alt"></i> <span>Reiniciar</span>
+            </button>
+            <button class="tool-btn" id="surpriseBtn" title="Efecto sorpresa">
+                <i class="fas fa-magic"></i> <span>Brillar</span>
+            </button>
+        </div>
+
+        <!-- Progreso -->
+        <div class="counter-badge" id="progressText">🌱 Progreso espiritual: 0 / 12</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Encabezado -->
+        <div style="text-align:center; margin-bottom:0.3rem;">
+            <span style="color:var(--neon-cyan); letter-spacing:5px; font-family:Orbitron; text-shadow:0 0 15px cyan;">🌿
+                DEVOCIONAL TEOLÓGICO 🌿</span>
+        </div>
+
+        <h1>¿Cómo morir a la carne<br>y vivir en el Espíritu?</h1>
+
+        <div class="subtitle-glow">
+            "La victoria sobre el pecado no se logra por nuestras fuerzas, sino por el poder del Espíritu Santo."
+        </div>
+
+        <!-- Versículo clave interactivo -->
+        <div class="verse-card" id="mainVerse">
+            <p>"Digo, pues: Andad en el Espíritu, y no satisfagáis los deseos de la carne."</p>
+            <span class="verse-ref">— Gálatas 5:16</span>
+        </div>
+
+        <!-- Secciones expandibles -->
+        <div class="section-card" data-section="intro">
+            <div class="section-header">
+                <i class="fas fa-seedling" style="color:#aaffaa;"></i> 🌿 Introducción
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="section-body">
+                <p>Todo creyente experimenta una lucha constante entre la carne y el Espíritu. La carne representa nuestra
+                    naturaleza pecaminosa; el Espíritu Santo produce en nosotros el deseo y el poder para vivir en santidad.
+                    Morir a la carne significa renunciar cada día al dominio del pecado.</p>
+            </div>
+        </div>
+
+        <div class="section-card" data-section="1">
+            <div class="section-header">
+                <i class="fas fa-fist-raised" style="color:#ff9966;"></i> ⚔️ 1. La carne lucha contra el Espíritu
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="section-body">
+                <div class="scripture-line"><i class="fas fa-bible"></i> Gálatas 5:17</div>
+                <p>"El deseo de la carne es contra el Espíritu."</p>
+                <div class="reflection-neon">
+                    <i class="fas fa-brain" style="color:var(--neon-cyan);"></i> <strong>Reflexión:</strong> La lucha es
+                    evidencia de que el Espíritu Santo obra en ti.
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card" data-section="2">
+            <div class="section-header">
+                <i class="fas fa-cross" style="color:#ffb3ff;"></i> ✝️ 2. Crucificado con Cristo
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="section-body">
+                <div class="scripture-line"><i class="fas fa-bible"></i> Romanos 6:6</div>
+                <p>"Nuestro viejo hombre fue crucificado juntamente con Él."</p>
+                <div class="reflection-neon">
+                    <i class="fas fa-brain" style="color:var(--neon-cyan);"></i> <strong>Reflexión:</strong> El pecado ya no
+                    tiene dominio; en Cristo somos libres.
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card" data-section="3">
+            <div class="section-header">
+                <i class="fas fa-fire" style="color:#ff8844;"></i> 🔥 3. Control del Espíritu Santo
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="section-body">
+                <div class="scripture-line"><i class="fas fa-bible"></i> Romanos 8:13</div>
+                <p>"Si por el Espíritu hacéis morir las obras de la carne, viviréis."</p>
+                <div class="reflection-neon">
+                    <i class="fas fa-brain" style="color:var(--neon-cyan);"></i> <strong>Reflexión:</strong> Dependencia
+                    continua del Espíritu, no fuerza de voluntad.
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card" data-section="4">
+            <div class="section-header">
+                <i class="fas fa-book-open" style="color:#ffdb70;"></i> 📖 4. Alimenta el Espíritu
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="section-body">
+                <div class="scripture-line"><i class="fas fa-bible"></i> Salmo 119:11</div>
+                <p>"En mi corazón he guardado tus dichos."</p>
+                <div class="reflection-neon">
+                    <i class="fas fa-brain" style="color:var(--neon-cyan);"></i> <strong>Reflexión:</strong> La Palabra
+                    renueva la mente y fortalece la fe.
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card" data-section="5">
+            <div class="section-header">
+                <i class="fas fa-hand-peace" style="color:#cc88ff;"></i> 🙏 5. Mata lo terrenal
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="section-body">
+                <div class="scripture-line"><i class="fas fa-bible"></i> Lucas 9:23</div>
+                <p>"Niéguese a sí mismo, tome su cruz cada día."</p>
+                <div class="reflection-neon">
+                    <i class="fas fa-brain" style="color:var(--neon-cyan);"></i> <strong>Reflexión:</strong> Decisión diaria:
+                    alimentar el Espíritu o la carne.
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidencias (checklist interactiva) -->
+        <h2 style="font-family:Orbitron; color:var(--neon-cyan); margin:2rem 0 1rem;">
+            <i class="fas fa-leaf"></i> 🌱 Evidencias de una vida en el Espíritu
+        </h2>
+        <ul class="checklist-interactive" id="checklist1">
+            <li data-check="1"><i class="far fa-circle"></i> ✅ Ama la Palabra de Dios.</li>
+            <li data-check="2"><i class="far fa-circle"></i> 🙏 Persevera en la oración.</li>
+            <li data-check="3"><i class="far fa-circle"></i> ❤️ Se aparta del pecado.</li>
+            <li data-check="4"><i class="far fa-circle"></i> 🍇 Produce el fruto del Espíritu.</li>
+            <li data-check="5"><i class="far fa-circle"></i> 🤝 Ama y sirve a los demás.</li>
+            <li data-check="6"><i class="far fa-circle"></i> 🌍 Vive para glorificar a Cristo.</li>
+        </ul>
+
+        <h2 style="font-family:Orbitron; color:var(--neon-cyan);">🌿 ¿Cómo vivir en el Espíritu?</h2>
+        <ul class="checklist-interactive" id="checklist2">
+            <li data-check="7"><i class="far fa-circle"></i> 📖 Lee y medita en la Palabra.</li>
+            <li data-check="8"><i class="far fa-circle"></i> 🙏 Ora constantemente.</li>
+            <li data-check="9"><i class="far fa-circle"></i> ✝️ Recuerda tu identidad en Cristo.</li>
+            <li data-check="10"><i class="far fa-circle"></i> 🚪 Huye de lo que alimenta la carne.</li>
+            <li data-check="11"><i class="far fa-circle"></i> 👥 Rodéate de creyentes.</li>
+            <li data-check="12"><i class="far fa-circle"></i> 🕊️ Sométete al Espíritu Santo.</li>
+        </ul>
+
+        <div class="verse-card" id="fruitVerse">
+            <p>"El fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre y dominio propio."</p>
+            <span class="verse-ref">— Gálatas 5:22-23</span>
+        </div>
+
+        <div class="prayer-area">
+            <i class="fas fa-pray" style="color:#ff66ff;"></i> <strong>🙏 Oración</strong><br><br>
+            "Señor, reconozco que mi carne quiere apartarme de tu voluntad. Gracias porque en Cristo has vencido el poder del
+            pecado. Ayúdame a negarme a mí mismo, amar tu Palabra y depender de tu Espíritu. Que el fruto del Espíritu sea
+            evidente en mí. Amén."
+        </div>
+
+        <div class="signature-public">
+            <span style="font-weight:700; font-size:1.6rem;">✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</span>
+            <div class="badge-public">
+                <i class="fas fa-cross"></i> 🫶🏿 Ministerio Policías de Jesucristo Rey 🫂👑
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Elementos DOM
+            const app = document.getElementById('devotionalApp');
+            const toggleModeBtn = document.getElementById('toggleModeBtn');
+            const expandAllBtn = document.getElementById('expandAllBtn');
+            const collapseAllBtn = document.getElementById('collapseAllBtn');
+            const resetChecksBtn = document.getElementById('resetChecksBtn');
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const mainVerse = document.getElementById('mainVerse');
+            const fruitVerse = document.getElementById('fruitVerse');
+
+            // Estado
+            let isLightMode = false;
+            const totalChecks = 12;
+            let completedChecks = 0;
+
+            // Modo claro/oscuro
+            toggleModeBtn.addEventListener('click', () => {
+                isLightMode = !isLightMode;
+                if (isLightMode) {
+                    document.body.classList.add('light-mode');
+                    toggleModeBtn.innerHTML = '<i class="fas fa-moon"></i> <span>Oscuro</span>';
+                    toggleModeBtn.classList.add('active');
+                } else {
+                    document.body.classList.remove('light-mode');
+                    toggleModeBtn.innerHTML = '<i class="fas fa-sun"></i> <span>Modo</span>';
+                    toggleModeBtn.classList.remove('active');
+                }
+            });
+
+            // Expandir / colapsar secciones
+            const sectionCards = document.querySelectorAll('.section-card');
+            sectionCards.forEach(card => {
+                const header = card.querySelector('.section-header');
+                header.addEventListener('click', () => {
+                    card.classList.toggle('open');
+                });
+            });
+
+            expandAllBtn.addEventListener('click', () => {
+                sectionCards.forEach(c => c.classList.add('open'));
+            });
+            collapseAllBtn.addEventListener('click', () => {
+                sectionCards.forEach(c => c.classList.remove('open'));
+            });
+
+            // Checklist interactiva
+            const allCheckItems = document.querySelectorAll('.checklist-interactive li');
+            updateProgress();
+
+            allCheckItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('completed');
+                    const icon = this.querySelector('i');
+                    if (this.classList.contains('completed')) {
+                        icon.className = 'fas fa-check-circle';
+                        completedChecks++;
+                    } else {
+                        icon.className = 'far fa-circle';
+                        completedChecks--;
+                    }
+                    updateProgress();
+                });
+            });
+
+            function updateProgress() {
+                completedChecks = document.querySelectorAll('.checklist-interactive li.completed')
+                    .length;
+                const percent = (completedChecks / totalChecks) * 100;
+                progressFill.style.width = percent + '%';
+                progressText.textContent = `🌱 Progreso espiritual: ${completedChecks} / ${totalChecks}`;
+                if (completedChecks === totalChecks) {
+                    progressText.textContent = '🔥 ¡Vida en el Espíritu completada! 🔥';
+                }
+            }
+
+            // Reiniciar checks
+            resetChecksBtn.addEventListener('click', () => {
+                allCheckItems.forEach(item => {
+                    item.classList.remove('completed');
+                    item.querySelector('i').className = 'far fa-circle';
+                });
+                completedChecks = 0;
+                updateProgress();
+            });
+
+            // Efecto sorpresa: brillar versículos
+            surpriseBtn.addEventListener('click', () => {
+                mainVerse.classList.add('pulse');
+                fruitVerse.classList.add('pulse');
+                setTimeout(() => {
+                    mainVerse.classList.remove('pulse');
+                    fruitVerse.classList.remove('pulse');
+                }, 1500);
+                // También abrir todas las secciones brevemente
+                sectionCards.forEach(c => c.classList.add('open'));
+                setTimeout(() => {
+                    // no las cerramos automáticamente, solo efecto visual
+                }, 800);
+            });
+
+            // Click en versículos principales también hace mini pulso
+            mainVerse.addEventListener('click', function() {
+                this.classList.add('pulse');
+                setTimeout(() => this.classList.remove('pulse'), 1200);
+            });
+            fruitVerse.addEventListener('click', function() {
+                this.classList.add('pulse');
+                setTimeout(() => this.classList.remove('pulse'), 1200);
+            });
+
+            // Iniciar con la primera sección abierta para didáctica
+            if (sectionCards.length > 0) {
+                sectionCards[0].classList.add('open');
+            }
+        })();
+    </script>
+</body>
+</html>
